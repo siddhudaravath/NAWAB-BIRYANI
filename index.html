@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nawab Biryani – Billing</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf6ef;--card:#fff;--ink:#241a12;--mut:#7a6a5c;--ac:#b4531a;--acx:#fff;--bd:#e6dccd;--ok:#1f7a3d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17120e;--card:#241d17;--ink:#f3e9dc;--mut:#a69683;--ac:#e0813f;--acx:#1a0f06;--bd:#3a2f26;--ok:#4cc27a}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--ac);color:var(--acx)}
+header h1{margin:0;font-size:18px}
+nav button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:6px 12px;margin-left:6px;font-size:14px}
+nav button.on{background:var(--acx);color:var(--ac)}
+main{max-width:980px;margin:auto;padding:12px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:1.3fr 1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+h2{font-size:16px;margin:0 0 10px}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}
+.row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+button.b{background:var(--ac);color:var(--acx);border:0;border-radius:10px;padding:12px 14px;font-size:16px;font-weight:600}
+button.g{background:transparent;color:var(--ink);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:14px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.it{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;text-align:left;color:var(--ink);font-size:15px}
+.it small{display:block;color:var(--mut)}.it b{color:var(--ac)}
+.cl{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--bd)}
+.q button{width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);background:var(--bg);color:var(--ink);font-size:18px}
+.q span{display:inline-block;min-width:24px;text-align:center}
+.tot{font-size:22px;font-weight:700;display:flex;justify-content:space-between;margin:10px 0}
+.hide{display:none}.mut{color:var(--mut);font-size:13px}
+#st{font-size:13px;margin-top:6px}.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid var(--bd);font-size:14px}
+#receipt{display:none}
+@media print{body>*:not(#receipt){display:none!important}#receipt{display:block;font:12px monospace;color:#000;background:#fff;width:var(--pw,58mm);margin:0;white-space:pre-wrap}:root{padding:0}}
+</style></head><body>
+<header><h1 id="hn">Nawab Biryani</h1><nav><button id="t1" class="on">Billing</button><button id="t2">Admin</button></nav></header>
+<main>
+<section id="v1" class="grid">
+ <div class="card"><h2>Menu</h2>
+  <div class="row"><input id="code" inputmode="numeric" placeholder="Type item code (e.g. 1200) and press Enter"><button class="g" id="addc">Add</button></div>
+  <div class="items" id="items"></div></div>
+ <div class="card"><h2>Current bill</h2><div id="cart"></div>
+  <div class="row" style="margin-top:8px"><input id="cust" placeholder="Table / customer (optional)"></div>
+  <div class="tot"><span>Total</span><span id="tot">₹0</span></div>
+  <div class="row"><button class="b" id="print" style="flex:1">🖨 Print bill</button><button class="g" id="clear">Clear</button></div>
+  <div id="st" class="mut"></div></div>
+</section>
+<section id="v2" class="hide">
+ <div id="lock" class="card"><h2>Admin login</h2><div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="PIN (default 1234)"><button class="b" id="login">Open</button></div></div>
+ <div id="adm" class="hide grid">
+  <div class="card"><h2>Add / edit item</h2>
+   <div class="row"><input id="an" placeholder="Item name (e.g. Chicken Biryani)"></div>
+   <div class="row"><input id="ap" type="number" placeholder="Price ₹"><input id="ac" inputmode="numeric" placeholder="Code (e.g. 1200)"></div>
+   <button class="b" id="save">Save item</button>
+   <div id="list" style="margin-top:10px"></div></div>
+  <div class="card"><h2>Shop &amp; bill settings</h2>
+   <div class="row"><input id="sn" placeholder="Shop name"></div>
+   <div class="row"><input id="sa" placeholder="Address"></div>
+   <div class="row"><input id="sp" placeholder="Phone"></div>
+   <div class="row"><input id="sg" placeholder="GSTIN / FSSAI (optional)"></div>
+   <div class="row"><input id="sf" placeholder="Footer (e.g. Thank you! Visit again)"></div>
+   <div class="row"><input id="sx" type="number" placeholder="GST % (0 for none)"><select id="sw"><option value="32">58mm paper</option><option value="48">80mm paper</option></select></div>
+   <div class="row"><input id="sb" type="number" placeholder="Next bill no."><input id="sl" type="password" placeholder="New admin PIN"></div>
+   <button class="b" id="ss">Save settings</button>
+   <h2 style="margin-top:16px">Printer</h2>
+   <div class="row"><button class="g" id="pair">Connect Bluetooth printer</button><button class="g" id="test">Test print</button></div>
+   <div id="st2" class="mut"></div><p class="mut">Chrome on Android. Turn printer on, then tap Connect. If direct Bluetooth fails, the Print button uses the phone’s normal print option.</p>
+   <h2 style="margin-top:16px">Today’s sales</h2><div id="sales"></div>
+   <div class="row" style="margin-top:8px"><button class="g" id="exp">Backup</button><label class="g" style="cursor:pointer">Restore<input id="imp" type="file" accept=".json" class="hide"></label></div></div>
+ </div>
+</section>
+</main>
+<pre id="receipt"></pre>
+<script>
+var D={items:[{n:"Single Biryani",p:150,c:"1200"},{n:"Chicken Biryani",p:180,c:"1201"},{n:"Mutton Biryani",p:260,c:"1202"},{n:"Family Pack",p:550,c:"1300"},{n:"Cold Drink",p:30,c:"2001"}],
+s:{name:"Nawab Biryani",addr:"",phone:"",gst:"",foot:"Thank you! Visit again",tax:0,w:32,no:1,pin:"1234"},hist:[]};
+try{var x=JSON.parse(localStorage.getItem("nbd"));if(x&&x.items)D=x}catch(e){}
+function sv(){try{localStorage.setItem("nbd",JSON.stringify(D))}catch(e){}}
+var $=function(i){return document.getElementById(i)},cart={},dev=null,chr=null,edit=-1;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function tab(n){$("v1").className=n==1?"grid":"hide";$("v2").className=n==2?"":"hide";$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":""}
+$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};
+function render(){
+ $("hn").textContent=D.s.name;
+ $("items").innerHTML=D.items.map(function(m,i){return '<button class="it" data-i="'+i+'">'+esc(m.n)+'<small>#'+esc(m.c)+'</small><b>₹'+m.p+'</b></button>'}).join("")||'<p class="mut">No items. Add in Admin.</p>';
+ var t=0,h="";
+ D.items.forEach(function(m,i){var q=cart[i];if(q){t+=q*m.p;h+='<div class="cl"><div>'+esc(m.n)+'<div class="mut">₹'+m.p+' × '+q+' = ₹'+q*m.p+'</div></div><div class="q"><button data-m="'+i+'">−</button><span>'+q+'</span><button data-a="'+i+'">+</button></div></div>'}});
+ $("cart").innerHTML=h||'<p class="mut">Tap an item to add.</p>';$("tot").textContent="₹"+t;
+}
+$("items").onclick=function(e){var b=e.target.closest(".it");if(b){var i=b.dataset.i;cart[i]=(cart[i]||0)+1;render()}};
+$("cart").onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=b.dataset.m||b.dataset.a;cart[i]=(cart[i]||0)+(b.dataset.a?1:-1);if(cart[i]<=0)delete cart[i];render()};
+function addCode(){var c=$("code").value.trim(),i=D.items.findIndex(function(m){return m.c===c});if(i<0){$("st").textContent="Code "+c+" not found";return}cart[i]=(cart[i]||0)+1;$("code").value="";$("st").textContent="";render()}
+$("addc").onclick=addCode;$("code").onkeydown=function(e){if(e.key==="Enter")addCode()};
+$("clear").onclick=function(){cart={};render()};
+function lines(){var s=D.s,w=s.w,o=[],ln=function(a,b){a=String(a);b=String(b);var sp=w-a.length-b.length;return a+" ".repeat(Math.max(1,sp))+b},ct=function(a){return " ".repeat(Math.max(0,Math.floor((w-a.length)/2)))+a},bar="-".repeat(w);
+ var d=new Date(),t=0,rows=[];
+ D.items.forEach(function(m,i){if(cart[i]){rows.push([m,cart[i]]);t+=m.p*cart[i]}});
+ var tx=Math.round(t*(s.tax||0))/100,g=t+tx;
+ return {rows:rows,t:t,tx:tx,g:g,d:d,ln:ln,ct:ct,bar:bar,w:w}}
+function build(){var s=D.s,L=lines(),o=[];
+ o.push({c:1,b:1,big:1,t:s.name});if(s.addr)o.push({c:1,t:s.addr});if(s.phone)o.push({c:1,t:"Ph: "+s.phone});if(s.gst)o.push({c:1,t:s.gst});
+ o.push({t:L.bar});
+ var cu=$("cust").value.trim();
+ o.push({t:L.ln("Bill #"+s.no,L.d.toLocaleDateString("en-IN"))});
+ o.push({t:L.ln(cu?cu.slice(0,L.w-9):"",L.d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}))});
+ o.push({t:L.bar});
+ L.rows.forEach(function(r){o.push({t:r[0].n.slice(0,L.w)});o.push({t:L.ln("  "+r[1]+" x "+r[0].p,r[1]*r[0].p)})});
+ o.push({t:L.bar});
+ if(L.tx){o.push({t:L.ln("Subtotal",L.t)});o.push({t:L.ln("GST "+s.tax+"%",L.tx.toFixed(2))})}
+ o.push({b:1,big:1,t:L.ln("TOTAL","Rs."+L.g.toFixed(L.tx?2:0)).slice(0,L.w/2)});
+ o[o.length-1]={b:1,t:L.ln("TOTAL","Rs. "+L.g.toFixed(L.tx?2:0))};
+ o.push({t:L.bar});o.push({c:1,t:s.foot||""});o.push({t:" "});
+ return {o:o,g:L.g,items:L.rows.length}}
+function enc(str){var a=[];for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);a.push(c<128?c:63)}return a}
+function bytes(o){var b=[27,64];o.forEach(function(l){b.push(27,97,l.c?1:0,27,69,l.b?1:0,29,33,l.big?17:0);b=b.concat(enc(l.t),[10])});b.push(27,69,0,29,33,0,10,10,10,29,86,66,0);return new Uint8Array(b)}
+function msg(t,ok){["st","st2"].forEach(function(i){var e=$(i);e.className=ok?"ok":"mut";e.textContent=t})}
+async function pair(){try{
+ if(!navigator.bluetooth)throw new Error("Bluetooth is blocked here. Open this page directly in Chrome on Android (not inside another app or preview).");
+ msg("Searching for printers...",0);
+ dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:["000018f0-0000-1000-8000-00805f9b34fb","0000ff00-0000-1000-8000-00805f9b34fb","e7810a71-73ae-499d-8c15-faa9aef0c3f2","49535343-fe7d-4ae5-8fa9-9fafd205e455","0000ae30-0000-1000-8000-00805f9b34fb","0000fee7-0000-1000-8000-00805f9b34fb"]});
+ var srv=await dev.gatt.connect(),ss=await srv.getPrimaryServices();chr=null;
+ for(var i=0;i<ss.length&&!chr;i++){var cs=await ss[i].getCharacteristics();for(var j=0;j<cs.length;j++){if(cs[j].properties.write||cs[j].properties.writeWithoutResponse){chr=cs[j];break}}}
+ if(!chr)throw new Error("No writable channel");msg("Printer connected: "+(dev.name||"printer"),1);return true}catch(e){msg("Bluetooth: "+(e.name==="SecurityError"?"blocked by the browser. Open this page directly in Chrome on Android, or host it on your own HTTPS site.":e.message),0);return false}}
+async function btSend(u){if(!chr||!dev.gatt.connected){var ok=await pair();if(!ok)return false}
+ for(var i=0;i<u.length;i+=100){var p=u.slice(i,i+100);if(chr.properties.writeWithoutResponse)await chr.writeValueWithoutResponse(p);else await chr.writeValue(p);await new Promise(function(r){setTimeout(r,30)})}return true}
+function sysPrint(o){$("receipt").textContent=o.map(function(l){return l.t}).join("\n");document.documentElement.style.setProperty("--pw",D.s.w==48?"72mm":"48mm");window.print()}
+$("pair").onclick=pair;
+$("test").onclick=async function(){var o=[{c:1,b:1,big:1,t:D.s.name},{c:1,t:"Test print OK"},{t:" "}];if(!(navigator.bluetooth&&await btSend(bytes(o))))sysPrint(o)};
+$("print").onclick=async function(){var r=build();if(!r.items){$("st").textContent="Add items first";return}
+ var ok=false;if(navigator.bluetooth){try{ok=await btSend(bytes(r.o))}catch(e){$("st").textContent="Bluetooth failed, using normal print"}}
+ if(!ok)sysPrint(r.o);
+ D.hist.push({no:D.s.no,t:Date.now(),g:r.g});if(D.hist.length>1000)D.hist.shift();D.s.no++;sv();cart={};$("cust").value="";render();sales()};
+function sales(){var d=new Date().toDateString(),h=D.hist.filter(function(x){return new Date(x.t).toDateString()===d}),t=h.reduce(function(a,x){return a+x.g},0);$("sales").innerHTML='<table><tr><td>Bills today</td><td><b>'+h.length+'</b></td></tr><tr><td>Total sales</td><td><b>₹'+t.toFixed(0)+'</b></td></tr></table>'}
+function list(){$("list").innerHTML='<table>'+D.items.map(function(m,i){return '<tr><td>#'+esc(m.c)+'</td><td>'+esc(m.n)+'</td><td>₹'+m.p+'</td><td><button class="g" data-e="'+i+'">Edit</button> <button class="g" data-d="'+i+'">✕</button></td></tr>'}).join("")+'</table>'}
+$("list").onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.d!==undefined){if(confirm("Delete item?")){D.items.splice(b.dataset.d,1);cart={};sv();list();render()}}else{edit=+b.dataset.e;var m=D.items[edit];$("an").value=m.n;$("ap").value=m.p;$("ac").value=m.c}};
+$("save").onclick=function(){var n=$("an").value.trim(),p=parseFloat($("ap").value),c=$("ac").value.trim();if(!n||isNaN(p)||!c){alert("Enter name, price and code");return}
+ var dup=D.items.findIndex(function(m,i){return m.c===c&&i!==edit});if(dup>=0){alert("Code already used");return}
+ var m={n:n,p:p,c:c};if(edit>=0)D.items[edit]=m;else D.items.push(m);edit=-1;$("an").value=$("ap").value=$("ac").value="";cart={};sv();list();render()};
+function loadS(){var s=D.s;$("sn").value=s.name;$("sa").value=s.addr;$("sp").value=s.phone;$("sg").value=s.gst;$("sf").value=s.foot;$("sx").value=s.tax;$("sw").value=s.w;$("sb").value=s.no}
+$("ss").onclick=function(){var s=D.s;s.name=$("sn").value||"Nawab Biryani";s.addr=$("sa").value;s.phone=$("sp").value;s.gst=$("sg").value;s.foot=$("sf").value;s.tax=parseFloat($("sx").value)||0;s.w=+$("sw").value;s.no=parseInt($("sb").value)||1;if($("sl").value){s.pin=$("sl").value;$("sl").value=""}sv();render();alert("Saved")};
+$("login").onclick=function(){if($("pin").value===D.s.pin){$("lock").className="hide";$("adm").className="grid";$("pin").value="";loadS();list();sales()}else alert("Wrong PIN")};
+$("exp").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));a.download="nawab-biryani-backup.json";a.click()};
+$("imp").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.items&&x.s){D=x;sv();loadS();list();render();sales();alert("Restored")}}catch(er){alert("Invalid file")}};r.readAsText(f)};
+render();
+</script></body></html>
